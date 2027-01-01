@@ -23,15 +23,23 @@ jobs:
         with:
           gradle-version: '8.4'
 
-      - name: Auto-find project and build APK
+      - name: Clean unzip and build APK
         run: |
-          if [ -z "$(find . -maxdepth 4 -name 'settings.gradle.kts' -o -name 'settings.gradle')" ]; then
-            for z in *.zip; do
-              [ -f "$z" ] && unzip -o "$z" -d extracted_app
-            done
+          rm -rf clean_build && mkdir -p clean_build
+          for z in *.zip; do
+            if [ -f "$z" ]; then
+              echo "Unzipping $z..."
+              unzip -o "$z" -d clean_build
+            fi
+          done
+          SETTINGS=$(find clean_build -maxdepth 4 -name 'settings.gradle.kts' | head -n 1)
+          if [ -z "$SETTINGS" ]; then
+            echo "ERROR: रिपो में .zip फ़ाइल अपलोड करें!"
+            ls -la
+            exit 1
           fi
-          PROJ_DIR=$(dirname "$(find . -maxdepth 5 \( -name 'settings.gradle.kts' -o -name 'settings.gradle' \) | head -n 1)")
-          echo "Building Android project in: $PROJ_DIR"
+          PROJ_DIR=$(dirname "$SETTINGS")
+          echo "Building clean project in: $PROJ_DIR"
           cd "$PROJ_DIR"
           gradle assembleDebug
 
@@ -39,4 +47,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: MyDairy-APK
-          path: "**/build/outputs/apk/debug/*.apk"
+          path: "clean_build/**/build/outputs/apk/debug/*.apk"
