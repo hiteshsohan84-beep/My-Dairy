@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#EEF2FF"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#FFFFFF"
+        android:padding="22dp"
+        android:layout_marginTop="40dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="My Dairy Admin लॉगिन"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#1E3A8A" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="मुख्य एडमिन (Owner) या सब-एडमिन (Sub-Admin) खाते से लॉगिन करें"
+            android:textSize="12sp"
+            android:textColor="#475569"
+            android:paddingBottom="16dp" />
+
+        <EditText
+            android:id="@+id/etEmail"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:hint="एडमिन ईमेल (Email)"
+            android:inputType="textEmailAddress"
+            android:background="#F8FAFC"
+            android:padding="12dp" />
+
+        <EditText
+            android:id="@+id/etPassword"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:hint="पासवर्ड (Password)"
+            android:inputType="textPassword"
+            android:background="#F8FAFC"
+            android:padding="12dp"
+            android:layout_marginTop="10dp" />
+
+        <TextView
+            android:id="@+id/tvLoginError"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#DC2626"
+            android:textSize="12sp"
+            android:paddingTop="8dp" />
+
+        <Button
+            android:id="@+id/btnAdminLogin"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="लॉगिन करें"
+            android:backgroundTint="#1D4ED8"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:layout_marginTop="14dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="सुरक्षा नियम: केवल अधिकृत Admin/Sub-Admin ही डैशबोर्ड खोल सकते हैं।"
+            android:textSize="11sp"
+            android:textColor="#64748B"
+            android:paddingTop="12dp" />
+    </LinearLayout>
+</ScrollView>

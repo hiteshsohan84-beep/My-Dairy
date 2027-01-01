@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8FAFC"
+    android:padding="14dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="कलेक्शन हिस्ट्री और रिपोर्ट (CSV)"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#1E3A8A"
+            android:paddingBottom="10dp" />
+
+        <Button
+            android:id="@+id/btnShareCsv"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="CSV रिपोर्ट शेयर / एक्सपोर्ट करें"
+            android:backgroundTint="#0F766E"
+            android:textColor="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/tvHistoryStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="लोड हो रहा है..."
+            android:textSize="12sp"
+            android:textColor="#475569"
+            android:paddingTop="10dp" />
+
+        <TextView
+            android:id="@+id/tvHistoryRows"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#FFFFFF"
+            android:padding="12dp"
+            android:layout_marginTop="6dp"
+            android:textSize="13sp" />
+    </LinearLayout>
+</ScrollView>

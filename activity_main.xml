@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#EEF1F4">
+
+    <!-- Dark Slate Topbar (Exact Dairy AMCS Style) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="#0F172A"
+        android:paddingHorizontal="14dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="Dairy AMCS"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#F8FAFC" />
+
+        <Button
+            android:id="@+id/btnOpenFarmers"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:text="सदस्य"
+            android:textSize="11sp"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#1E3A5F"
+            android:paddingHorizontal="10dp" />
+
+        <Button
+            android:id="@+id/btnOpenHistory"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:text="रजिस्टर"
+            android:textSize="11sp"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#1E3A5F"
+            android:layout_marginStart="6dp"
+            android:paddingHorizontal="10dp" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Status / Pair Lock Line -->
+            <TextView
+                android:id="@+id/tvSupabaseStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Supabase: जाँच लंबित"
+                android:textSize="11sp"
+                android:textColor="#475569"
+                android:paddingBottom="6dp" />
+
+            <TextView
+                android:id="@+id/tvDualLockBanner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="BT-1 PAIR: LOCKED  |  BT-2 PAIR: LOCKED"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="#166534"
+                android:background="#F0FDF4"
+                android:padding="10dp"
+                android:layout_marginBottom="10dp" />
+
+            <!-- Live Readings Meter List (Exact Dairy AMCS Card Style) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#FFFFFF"
+                android:padding="4dp">
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="12dp" android:gravity="center_vertical">
+                    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="FAT %" android:textStyle="bold" android:textColor="#475569" android:textSize="13sp" />
+                    <TextView android:id="@+id/tvFatVal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Waiting for Device" android:textSize="20sp" android:textStyle="bold" android:fontFamily="monospace" android:textColor="#0F172A" />
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E2E8F0" />
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="12dp" android:gravity="center_vertical">
+                    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="SNF %" android:textStyle="bold" android:textColor="#475569" android:textSize="13sp" />
+                    <TextView android:id="@+id/tvSnfVal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Waiting for Device" android:textSize="20sp" android:textStyle="bold" android:fontFamily="monospace" android:textColor="#0F172A" />
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E2E8F0" />
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="12dp" android:gravity="center_vertical">
+                    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="CLR" android:textStyle="bold" android:textColor="#475569" android:textSize="13sp" />
+                    <TextView android:id="@+id/tvClrVal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="No Reading" android:textSize="20sp" android:textStyle="bold" android:fontFamily="monospace" android:textColor="#0F172A" />
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E2E8F0" />
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="12dp" android:gravity="center_vertical">
+                    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="WATER %" android:textStyle="bold" android:textColor="#475569" android:textSize="13sp" />
+                    <TextView android:id="@+id/tvWaterVal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="No Reading" android:textSize="20sp" android:textStyle="bold" android:fontFamily="monospace" android:textColor="#991B1B" />
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E2E8F0" />
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="12dp" android:gravity="center_vertical">
+                    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="WEIGHT (KG)" android:textStyle="bold" android:textColor="#475569" android:textSize="13sp" />
+                    <TextView android:id="@+id/tvWeightVal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Waiting for Device" android:textSize="22sp" android:textStyle="bold" android:fontFamily="monospace" android:textColor="#1E3A5F" />
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E2E8F0" />
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="12dp" android:gravity="center_vertical" android:background="#F8FAFC">
+                    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="LITRE (Density)" android:textStyle="bold" android:textColor="#475569" android:textSize="13sp" />
+                    <TextView android:id="@+id/tvLitreVal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Density Required" android:textSize="18sp" android:textStyle="bold" android:fontFamily="monospace" android:textColor="#166534" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 2 Big Bluetooth Tiles -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#FFFFFF"
+                android:padding="12dp"
+                android:layout_marginTop="10dp">
+
+                <TextView android:id="@+id/tvBt1Status" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="BT-1: Not Connected" android:textStyle="bold" android:textColor="#0F172A" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="4dp">
+                    <Button android:id="@+id/btnBt1" android:layout_width="0dp" android:layout_weight="1" android:layout_height="46dp" android:text="Bluetooth 1 — FAT / SNF" android:backgroundTint="#1E3A5F" android:textColor="#FFFFFF" />
+                    <Button android:id="@+id/btnDisconnectBt1" android:layout_width="wrap_content" android:layout_height="46dp" android:text="बंद" android:layout_marginStart="6dp" android:backgroundTint="#475569" android:textColor="#FFFFFF" />
+                </LinearLayout>
+
+                <TextView android:id="@+id/tvBt2Status" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="BT-2: Not Connected" android:textStyle="bold" android:textColor="#0F172A" android:layout_marginTop="10dp" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="4dp">
+                    <Button android:id="@+id/btnBt2" android:layout_width="0dp" android:layout_weight="1" android:layout_height="46dp" android:text="Bluetooth 2 — Weight Scale" android:backgroundTint="#1E3A5F" android:textColor="#FFFFFF" />
+                    <Button android:id="@+id/btnDisconnectBt2" android:layout_width="wrap_content" android:layout_height="46dp" android:text="बंद" android:layout_marginStart="6dp" android:backgroundTint="#475569" android:textColor="#FFFFFF" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Action Buttons -->
+            <Button
+                android:id="@+id/btnSendLiveToServer"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="SEND / सेव"
+                android:textStyle="bold"
+                android:backgroundTint="#1E3A5F"
+                android:textColor="#FFFFFF"
+                android:layout_marginTop="12dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+                <Button
+                    android:id="@+id/btnRefreshStatus"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="44dp"
+                    android:text="रीफ़्रेश"
+                    android:backgroundTint="#0F172A"
+                    android:textColor="#FFFFFF" />
+                <Button
+                    android:id="@+id/btnAdminLogout"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="44dp"
+                    android:text="लॉगआउट"
+                    android:layout_marginStart="8dp"
+                    android:backgroundTint="#991B1B"
+                    android:textColor="#FFFFFF" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

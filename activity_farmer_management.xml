@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8FAFC"
+    android:padding="14dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="किसान प्रबंधन (Farmer Management)"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#1E3A8A"
+            android:paddingBottom="10dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="12dp">
+
+            <EditText android:id="@+id/etMemberId" android:layout_width="match_parent" android:layout_height="46dp"
+                android:hint="सदस्य ID (जैसे F101)" android:background="#F1F5F9" android:padding="10dp" />
+            <EditText android:id="@+id/etFarmerName" android:layout_width="match_parent" android:layout_height="46dp"
+                android:hint="किसान का पूरा नाम" android:background="#F1F5F9" android:padding="10dp" android:layout_marginTop="8dp" />
+            <EditText android:id="@+id/etFarmerMobile" android:layout_width="match_parent" android:layout_height="46dp"
+                android:hint="मोबाइल नंबर" android:inputType="phone" android:background="#F1F5F9" android:padding="10dp" android:layout_marginTop="8dp" />
+            <EditText android:id="@+id/etFarmerEmail" android:layout_width="match_parent" android:layout_height="46dp"
+                android:hint="Gmail ID (वैकल्पिक)" android:inputType="textEmailAddress" android:background="#F1F5F9" android:padding="10dp" android:layout_marginTop="8dp" />
+            <EditText android:id="@+id/etCenterCode" android:layout_width="match_parent" android:layout_height="46dp"
+                android:hint="सेंटर कोड (जैसे C01)" android:background="#F1F5F9" android:padding="10dp" android:layout_marginTop="8dp" />
+
+            <Button android:id="@+id/btnAddFarmer" android:layout_width="match_parent" android:layout_height="48dp"
+                android:text="नया किसान जोड़ें" android:backgroundTint="#1D4ED8" android:textColor="#FFFFFF" android:layout_marginTop="10dp" />
+        </LinearLayout>
+
+        <TextView android:id="@+id/tvFarmerListStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="लोड हो रहा है..." android:textSize="12sp" android:textColor="#475569" android:paddingTop="12dp" />
+
+        <TextView android:id="@+id/tvFarmerList" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="#FFFFFF" android:padding="12dp" android:layout_marginTop="6dp" android:textSize="13sp" />
+    </LinearLayout>
+</ScrollView>
