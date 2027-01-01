@@ -23,28 +23,31 @@ jobs:
         with:
           gradle-version: '8.4'
 
-      - name: Clean unzip and build APK
+      - name: Arrange Android folders & build APK
         run: |
-          rm -rf clean_build && mkdir -p clean_build
-          for z in *.zip; do
-            if [ -f "$z" ]; then
-              echo "Unzipping $z..."
-              unzip -o "$z" -d clean_build
-            fi
-          done
-          SETTINGS=$(find clean_build -maxdepth 4 -name 'settings.gradle.kts' | head -n 1)
-          if [ -z "$SETTINGS" ]; then
-            echo "ERROR: रिपो में .zip फ़ाइल अपलोड करें!"
-            ls -la
-            exit 1
-          fi
-          PROJ_DIR=$(dirname "$SETTINGS")
-          echo "Building clean project in: $PROJ_DIR"
-          cd "$PROJ_DIR"
+          rm -rf clean_app
+          mkdir -p clean_app/app/src/main/java/com/mydairy/admin
+          mkdir -p clean_app/app/src/main/res/layout
+
+          cp settings.gradle.kts clean_app/
+          cp build.gradle.kts clean_app/app/build.gradle.kts
+          cp AndroidManifest.xml clean_app/app/src/main/
+          cp *.kt clean_app/app/src/main/java/com/mydairy/admin/
+          cp *.xml clean_app/app/src/main/res/layout/
+          rm -f clean_app/app/src/main/res/layout/AndroidManifest.xml
+
+          cat << 'EOF' > clean_app/build.gradle.kts
+          plugins {
+              id("com.android.application") version "8.2.2" apply false
+              id("org.jetbrains.kotlin.android") version "1.9.22" apply false
+          }
+          EOF
+
+          cd clean_app
           gradle assembleDebug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: MyDairy-APK
-          path: "clean_build/**/build/outputs/apk/debug/*.apk"
+          name: MyDairyAdmin-APK
+          path: clean_app/app/build/outputs/apk/debug/*.apk
