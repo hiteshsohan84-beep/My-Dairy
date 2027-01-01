@@ -23,12 +23,20 @@ jobs:
         with:
           gradle-version: '8.4'
 
-      - name: Build Debug APK
-        working-directory: MyDairyAdmin
-        run: gradle assembleDebug
+      - name: Auto-find project and build APK
+        run: |
+          if [ -z "$(find . -maxdepth 4 -name 'settings.gradle.kts' -o -name 'settings.gradle')" ]; then
+            for z in *.zip; do
+              [ -f "$z" ] && unzip -o "$z" -d extracted_app
+            done
+          fi
+          PROJ_DIR=$(dirname "$(find . -maxdepth 5 \( -name 'settings.gradle.kts' -o -name 'settings.gradle' \) | head -n 1)")
+          echo "Building Android project in: $PROJ_DIR"
+          cd "$PROJ_DIR"
+          gradle assembleDebug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: MyDairyAdmin-APK
-          path: MyDairyAdmin/app/build/outputs/apk/debug/*.apk
+          name: MyDairy-APK
+          path: "**/build/outputs/apk/debug/*.apk"
